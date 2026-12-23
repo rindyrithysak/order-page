@@ -2,8 +2,8 @@
 
 :root {
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
-  color: #17243b;
-  background: #f5f7fa;
+  color: #18251f;
+  background: #f6f7f1;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,12 +11,12 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
-  --navy: #17243b;
-  --blue: #345cf4;
-  --mint: #c7f36b;
-  --muted: #647086;
-  --line: #e0e5ec;
-  --paper: #f5f7fa;
+  --navy: #18251f;
+  --blue: #4058ed;
+  --mint: #d7f77a;
+  --muted: #64736a;
+  --line: #e0e6dc;
+  --paper: #f6f7f1;
   --mono: 'DM Mono', Consolas, monospace;
   --heading: 'Manrope', 'Segoe UI', sans-serif;
 }
@@ -34,6 +34,9 @@ html {
 body {
   min-width: 320px;
   margin: 0;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(215, 247, 122, 0.13), transparent 28rem),
+    var(--paper);
 }
 
 body,

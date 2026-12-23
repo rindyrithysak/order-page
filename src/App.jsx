@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import rindyPhoto from './assets/rindy-photo.jpg'
 import './App.css'
 
@@ -106,6 +107,8 @@ function SectionHeading({ eyebrow, title, description, id }) {
 }
 
 function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
   return (
     <>
       <header className="site-header">
@@ -114,15 +117,26 @@ function App() {
             <span className="brand-mark">RR</span>
             <span className="brand-name">RINDY RITHYSAK</span>
           </a>
-          <div className="nav-links">
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
+          <div className={`nav-links${isMenuOpen ? ' is-open' : ''}`} id="primary-navigation">
+            <a href="#about" onClick={() => setIsMenuOpen(false)}>About</a>
+            <a href="#skills" onClick={() => setIsMenuOpen(false)}>Skills</a>
+            <a href="#experience" onClick={() => setIsMenuOpen(false)}>Experience</a>
+            <a href="#education" onClick={() => setIsMenuOpen(false)}>Education</a>
           </div>
-          <a className="nav-contact" href="#contact">
+          <a className="nav-contact" href="#contact" onClick={() => setIsMenuOpen(false)}>
             Let&apos;s talk <ArrowIcon diagonal />
           </a>
+          <button
+            className={`nav-toggle${isMenuOpen ? ' is-open' : ''}`}
+            type="button"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
         </nav>
       </header>
 
@@ -139,7 +153,7 @@ function App() {
               feel <span>simple.</span>
             </h1>
             <p className="hero-intro">
-              Hi, I&apos;m Rindy — an IT support professional and computer
+              Hi, I&apos;m Sak — an IT support professional and computer
               science student who enjoys solving problems and helping people
               get back to what they do best.
             </p>
